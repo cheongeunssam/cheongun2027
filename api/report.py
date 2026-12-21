@@ -1,10 +1,15 @@
 import os
 import json
+import sys
 from http.server import BaseHTTPRequestHandler
 from korean_lunar_calendar import KoreanLunarCalendar
 from google import genai
 
-# 앞서 만드신 saju_calc.py의 핵심 함수 import
+# 같은 폴더(api/)의 saju_calc.py를 확실하게 찾도록 경로 지정
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+if CURRENT_DIR not in sys.path:
+    sys.path.insert(0, CURRENT_DIR)
+
 from saju_calc import calculate_saju, format_report_input
 
 SYSTEM_PROMPT = """
@@ -18,26 +23,27 @@ SYSTEM_PROMPT = """
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
-    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    index_path = os.path.join(base_dir, "index.html")
-    if os.path.exists(index_path):
-        with open(index_path, "rb") as f:
-            content = f.read()
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.end_headers()
-        self.wfile.write(content)
-    else:
-        self.send_response(404)
-        self.end_headers()
-        self.wfile.write(b"index.html not found")
+        root_dir = os.path.dirname(CURRENT_DIR)
+        index_path = os.path.join(root_dir, "index.html")
+        if os.path.exists(index_path):
+            with open(index_path, "rb") as f:
+                content = f.read()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(content)
+        else:
+            self.send_response(404)
+            self.end_headers()
+            self.wfile.write(b"index.html not found")
+
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
         body = json.loads(self.rfile.read(length).decode("utf-8"))
 
         name = body.get("name", "고객")
         gender = body.get("gender", "미지정")
-        cal_type = body.get("cal_type", "solar")  # solar | lunar
+        cal_type = body.get("cal_type", "solar")
         is_leap = bool(body.get("is_leap", False))
         year = int(body["year"])
         month = int(body["month"])
@@ -45,24 +51,20 @@ class handler(BaseHTTPRequestHandler):
         hour = int(body["hour"]) if body.get("hour") not in (None, "") else None
         minute = int(body.get("minute", 0))
 
-        # 1. 음력 -> 양력 변환 (음력 입력 시)
         if cal_type == "lunar":
             cal = KoreanLunarCalendar()
             cal.setLunarDate(year, month, day, is_leap)
             year, month, day = cal.solarYear, cal.solarMonth, cal.solarDay
 
-        # 2. 정밀 만세력 계산 (무오차)
         saju_result = calculate_saju(year, month, day, hour, minute, True)
         confirmed_text = format_report_input(saju_result, name, gender)
 
-        # 3. Gemini API 호출
         client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
         response = client.models.generate_content(
             model="gemini-2.5-flash",
             contents=f"{SYSTEM_PROMPT}\n\n{confirmed_text}",
         )
 
-        # 4. 결과 반환
         self.send_response(200)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.end_headers()

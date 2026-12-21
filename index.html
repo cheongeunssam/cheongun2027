@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
       --bg-dark: #0b0f17;
@@ -28,11 +27,11 @@
       background: radial-gradient(circle at top, #172033 0%, var(--bg-dark) 60%);
       color: var(--text-main);
       min-height: 100vh;
-      line-height: 1.65;
+      line-height: 1.7;
     }
 
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 40px 20px 80px;
     }
@@ -60,13 +59,9 @@
       font-weight: 700;
       color: #fff;
       margin-bottom: 10px;
-      letter-spacing: -0.02em;
     }
 
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 14px;
-    }
+    .subtitle { color: var(--text-muted); font-size: 14px; }
 
     .card {
       background: var(--bg-card);
@@ -77,17 +72,8 @@
       margin-bottom: 24px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr;
-      gap: 12px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; }
 
     @media (max-width: 600px) {
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
@@ -95,7 +81,6 @@
     }
 
     .field { margin-bottom: 18px; }
-
     label {
       display: block;
       font-size: 13px;
@@ -104,389 +89,8 @@
       font-weight: 500;
     }
 
-    input[type="text"],
-    input[type="number"],
-    select {
+    input[type="text"], input[type="number"] {
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      color: var(--text-main);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--gold);
-    }
-
-    .toggle-group {
-      display: flex;
-      gap: 8px;
-    }
-
-    .toggle-btn {
-      flex: 1;
-      padding: 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--text-muted);
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .toggle-btn.active {
-      border-color: var(--gold);
-      color: var(--gold-soft);
-      background: rgba(212, 175, 55, 0.12);
-      font-weight: 600;
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #d4af37 0%, #b88a1e 100%);
-      color: #0b0f17;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      letter-spacing: 0.02em;
-      transition: transform 0.15s, opacity 0.2s;
-      margin-top: 8px;
-    }
-
-    .submit-btn:hover { opacity: 0.94; transform: translateY(-1px); }
-    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-    /* Loading */
-    #loading {
-      display: none;
-      text-align: center;
-      padding: 40px 20px;
-    }
-
-    .spinner {
-      width: 44px;
-      height: 44px;
-      border: 3px solid var(--gold-dim);
-      border-top-color: var(--gold);
-      border-radius: 50%;
-      margin: 0 auto 18px;
-      animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .loading-title {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 18px;
-      color: var(--gold-soft);
-      margin-bottom: 6px;
-    }
-
-    /* Result */
-    #resultSection { display: none; }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin: 18px 0 8px;
-    }
-
-    .pillar-box {
-      background: var(--bg-input);
-      border: 1px solid var(--gold-dim);
-      border-radius: 12px;
-      padding: 14px 8px;
-      text-align: center;
-    }
-
-    .pillar-label { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
-    .pillar-hanja { font-family: 'Noto Serif KR', serif; font-size: 20px; font-weight: 700; color: var(--gold-soft); }
-
-    .report-body {
-      font-size: 15px;
-      line-height: 1.85;
-      color: #e5e7eb;
-    }
-
-    .report-body h1, .report-body h2, .report-body h3 {
-      font-family: 'Noto Serif KR', serif;
-      color: var(--gold-soft);
-      margin: 26px 0 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--gold-dim);
-    }
-
-    .report-body ul, .report-body ol {
-      padding-left: 20px;
-      margin: 10px 0 16px;
-    }
-
-    .report-body li { margin-bottom: 6px; }
-    .report-body strong { color: #fff; }
-    .report-body hr { border: none; border-top: 1px solid var(--border); margin: 22px 0; }
-
-    .action-bar {
-      display: flex;
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    .secondary-btn {
-      flex: 1;
-      padding: 13px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-dim);
-      background: transparent;
-      color: var(--gold-soft);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .secondary-btn:hover { background: rgba(212, 175, 55, 0.1); }
-
-    .error-msg {
-      display: none;
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-      font-size: 13px;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 12px;
-      margin-top: 40px;
-    }
-
-    /* 인쇄 / PDF 저장 최적화 */
-    @media print {
-      body { background: #fff !important; color: #111 !important; }
-      header, #formCard, #loading, .action-bar, footer { display: none !important; }
-      .container { max-width: 100%; padding: 0; }
-      .card { background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
-      .pillar-box { background: #f9fafb !important; border: 1px solid #d1d5db !important; }
-      .pillar-hanja { color: #111 !important; }
-      .report-body { color: #111 !important; }
-      .report-body h1, .report-body h2, .report-body h3 { color: #1f2937 !important; border-color: #d1d5db !important; }
-      .report-body strong { color: #000 !important; }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <div class="badge">청은기문명리연구소 · 동지(冬至) 특별 선물</div>
-      <h1>2027 정미년(丁未年)<br/>프리미엄 인생 전략 보고서</h1>
-      <p class="subtitle">정밀 만세력 8글자 자동 산출과 기문둔갑 전략을 한 번에 확인하세요.</p>
-    </header>
-
-    <!-- 입력 폼 -->
-    <div class="card" id="formCard">
-      <form id="sajuForm">
-        <div class="grid-2">
-          <div class="field">
-            <label>성명</label>
-            <input type="text" id="name" placeholder="예: 홍길동" required />
-          </div>
-          <div class="field">
-            <label>성별</label>
-            <div class="toggle-group">
-              <button type="button" class="toggle-btn active" data-gender="남">남성</button>
-              <button type="button" class="toggle-btn" data-gender="여">여성</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>달력 기준</label>
-          <div class="toggle-group">
-            <button type="button" class="toggle-btn active" data-cal="solar">양력</button>
-            <button type="button" class="toggle-btn" data-cal="lunar">음력</button>
-          </div>
-          <label class="checkbox-row" id="leapRow" style="display:none;">
-            <input type="checkbox" id="isLeap" /> 윤달(閏月) 출생
-          </label>
-        </div>
-
-        <div class="grid-3">
-          <div class="field">
-            <label>출생 연도</label>
-            <input type="number" id="year" min="1900" max="2030" placeholder="예: 1967" required />
-          </div>
-          <div class="field">
-            <label>월</label>
-            <input type="number" id="month" min="1" max="12" placeholder="1~12" required />
-          </div>
-          <div class="field">
-            <label>일</label>
-            <input type="number" id="day" min="1" max="31" placeholder="1~31" required />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="field">
-            <label>태어난 시 (0~23시, 모르면 비워두세요)</label>
-            <input type="number" id="hour" min="0" max="23" placeholder="예: 6 (오전 6시)" />
-          </div>
-          <div class="field">
-            <label>분 (0~59분)</label>
-            <input type="number" id="minute" min="0" max="59" placeholder="예: 0" />
-          </div>
-        </div>
-
-        <button type="submit" class="submit-btn" id="submitBtn">
-          정밀 명식 확인 및 2027 전략 보고서 생성
-        </button>
-        <div class="error-msg" id="errorMsg"></div>
-      </form>
-    </div>
-
-    <!-- 로딩 화면 -->
-    <div class="card" id="loading">
-      <div class="spinner"></div>
-      <div class="loading-title">만세력 8글자 확정 및 전략 보고서 작성 중...</div>
-      <p class="subtitle">24절기·진태양시 보정 후 2027년 정미년 흐름을 분석하고 있습니다. (약 10~15초)</p>
-    </div>
-
-    <!-- 결과 화면 -->
-    <div id="resultSection">
-      <div class="card">
-        <div style="font-size:13px; color:var(--gold-soft); font-weight:600;">확정 사주팔자 (원국)</div>
-        <div class="pillars-grid" id="pillarsGrid"></div>
-        <div id="sajuMeta" style="font-size:12px; color:var(--text-muted); margin-top:8px; text-align:center;"></div>
-      </div>
-
-      <div class="card">
-        <div class="report-body" id="reportBody"></div>
-        <div class="action-bar">
-          <button type="button" class="secondary-btn" onclick="window.print()">PDF 저장 / 인쇄</button>
-          <button type="button" class="secondary-btn" onclick="resetForm()">다른 사주 보기</button>
-        </div>
-      </div>
-    </div>
-
-    <footer>
-      © 청은기문명리연구소 · 진단은 사주로, 처방은 기문둔갑으로
-    </footer>
-  </div>
-
-  <script>
-    let gender = '남';
-    let calType = 'solar';
-
-    document.querySelectorAll('[data-gender]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-gender]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        gender = btn.dataset.gender;
-      });
-    });
-
-    document.querySelectorAll('[data-cal]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-cal]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        calType = btn.dataset.cal;
-        document.getElementById('leapRow').style.display = calType === 'lunar' ? 'flex' : 'none';
-      });
-    });
-
-    function showError(msg) {
-      const el = document.getElementById('errorMsg');
-      el.textContent = msg;
-      el.style.display = 'block';
-    }
-
-    function resetForm() {
-      document.getElementById('resultSection').style.display = 'none';
-      document.getElementById('formCard').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    document.getElementById('sajuForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      document.getElementById('errorMsg').style.display = 'none';
-
-      const payload = {
-        name: document.getElementById('name').value.trim(),
-        gender,
-        cal_type: calType,
-        is_leap: calType === 'lunar' ? document.getElementById('isLeap').checked : false,
-        year: document.getElementById('year').value,
-        month: document.getElementById('month').value,
-        day: document.getElementById('day').value,
-        hour: document.getElementById('hour').value,
-        minute: document.getElementById('minute').value || 0,
-      };
-
-      document.getElementById('formCard').style.display = 'none';
-      document.getElementById('loading').style.display = 'block';
-
-      try {
-        const res = await fetch('/api/report', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-
-        if (!res.ok) {
-          throw new Error('서버 응답 오류입니다. 입력 정보를 확인 후 다시 시도해 주세요.');
-        }
-
-        const data = await res.json();
-        const p = data.saju.pillars;
-        const order = [
-          ['시주(時)', p['시주']],
-          ['일주(日)', p['일주']],
-          ['월주(月)', p['월주']],
-          ['년주(年)', p['년주']],
-        ];
-
-        document.getElementById('pillarsGrid').innerHTML = order
-          .map(([label, val]) => `
-            <div class="pillar-box">
-              <div class="pillar-label">${label}</div>
-              <div class="pillar-hanja">${val.split(' ')[0]}</div>
-            </div>
-          `).join('');
-
-        document.getElementById('sajuMeta').textContent =
-          `일간: ${data.saju.day_master} | 양력 기준: ${data.saju.input_kst} | 진태양시: ${data.saju.true_solar_time}`;
-
-        document.getElementById('reportBody').innerHTML = marked.parse(data.report);
-
-        document.getElementById('loading').style.display = 'none';
-        document.getElementById('resultSection').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } catch (err) {
-        document.getElementById('loading').style.display = 'none';
-        document.getElementById('formCard').style.display = 'block';
-        showError(err.message);
-      }
-    });
-  </script>
-</body>
-</html>
+      color:

@@ -17,6 +17,20 @@ SYSTEM_PROMPT = """
 """
 
 class handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    index_path = os.path.join(base_dir, "index.html")
+    if os.path.exists(index_path):
+        with open(index_path, "rb") as f:
+            content = f.read()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(content)
+    else:
+        self.send_response(404)
+        self.end_headers()
+        self.wfile.write(b"index.html not found")
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
         body = json.loads(self.rfile.read(length).decode("utf-8"))

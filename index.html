@@ -8,89 +8,119 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-dark: #0b0f17;
-      --bg-card: #121826;
-      --bg-input: #0e131f;
-      --gold: #d4af37;
-      --gold-soft: #e6c96e;
-      --gold-dim: rgba(212, 175, 55, 0.25);
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --border: rgba(255, 255, 255, 0.08);
+    :root { --bg-dark:#0b0f17; --bg-card:#121826; --bg-input:#0e131f; --gold:#d4af37; --gold-soft:#e6c96e; --gold-dim:rgba(212,175,55,.25); --text-main:#f3f4f6; --text-muted:#9ca3af; --border:rgba(255,255,255,.08); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Pretendard',sans-serif; background:radial-gradient(circle at top,#172033 0%,var(--bg-dark) 60%); color:var(--text-main); min-height:100vh; line-height:1.7; }
+    .container { max-width:780px; margin:0 auto; padding:40px 20px 80px; }
+    header { text-align:center; margin-bottom:36px; }
+    .badge { display:inline-block; padding:6px 14px; border:1px solid var(--gold-dim); border-radius:999px; color:var(--gold-soft); font-size:12px; margin-bottom:14px; background:rgba(212,175,55,.06); }
+    h1 { font-family:'Noto Serif KR',serif; font-size:clamp(24px,5vw,34px); font-weight:700; color:#fff; margin-bottom:10px; }
+    .subtitle { color:var(--text-muted); font-size:14px; }
+    .card { background:var(--bg-card); border:1px solid var(--border); border-radius:18px; padding:28px; box-shadow:0 20px 45px rgba(0,0,0,.45); margin-bottom:24px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .grid-3 { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:12px; }
+    @media (max-width:600px){ .grid-2,.grid-3{ grid-template-columns:1fr; } .card{ padding:22px 18px; } }
+    .field { margin-bottom:18px; }
+    label { display:block; font-size:13px; color:var(--gold-soft); margin-bottom:7px; font-weight:500; }
+    input[type="text"],input[type="number"] { width:100%; background:var(--bg-input); border:1px solid var(--border); color:var(--text-main); border-radius:10px; padding:12px 14px; font-size:15px; outline:none; }
+    input:focus { border-color:var(--gold); }
+    .toggle-group { display:flex; gap:8px; }
+    .toggle-btn { flex:1; padding:11px; border-radius:10px; border:1px solid var(--border); background:var(--bg-input); color:var(--text-muted); font-size:14px; cursor:pointer; }
+    .toggle-btn.active { border-color:var(--gold); color:var(--gold-soft); background:rgba(212,175,55,.12); font-weight:600; }
+    .submit-btn { width:100%; padding:16px; border:none; border-radius:12px; background:linear-gradient(135deg,#d4af37 0%,#b88a1e 100%); color:#0b0f17; font-size:16px; font-weight:700; cursor:pointer; margin-top:8px; }
+    .submit-btn:hover { opacity:.94; }
+    #resultSection { display:none; }
+    .pillars-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0 8px; }
+    .pillar-box { background:var(--bg-input); border:1px solid var(--gold-dim); border-radius:12px; padding:14px 8px; text-align:center; }
+    .pillar-label { font-size:11px; color:var(--text-muted); margin-bottom:6px; }
+    .pillar-hanja { font-family:'Noto Serif KR',serif; font-size:24px; font-weight:700; color:var(--gold-soft); }
+    .pillar-kr { font-size:12px; color:var(--text-muted); margin-top:4px; }
+    .report-section h2 { font-family:'Noto Serif KR',serif; color:var(--gold-soft); font-size:19px; margin:26px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--gold-dim); }
+    .report-section h2:first-child { margin-top:0; }
+    .report-section p,.report-section li { margin-bottom:8px; font-size:15px; color:#e5e7eb; }
+    .report-section ul { padding-left:20px; margin:10px 0 16px; }
+    .summary-box { background:rgba(212,175,55,.08); border:1px solid var(--gold-dim); border-radius:12px; padding:16px 18px; margin:14px 0 20px; }
+    .keyword-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    .keyword { background:var(--bg-input); border:1px solid var(--gold-dim); color:var(--gold-soft); padding:4px 12px; border-radius:999px; font-size:13px; font-weight:600; }
+    .action-bar { display:flex; gap:10px; margin-top:24px; }
+    .secondary-btn { flex:1; padding:13px; border-radius:10px; border:1px solid var(--gold-dim); background:transparent; color:var(--gold-soft); font-size:14px; font-weight:600; cursor:pointer; }
+    footer { text-align:center; color:var(--text-muted); font-size:12px; margin-top:40px; }
+    @media print {
+      body { background:#fff!important; color:#111!important; }
+      header,#formCard,.action-bar,footer { display:none!important; }
+      .container { max-width:100%; padding:0; }
+      .card { background:#fff!important; border:none!important; box-shadow:none!important; padding:0!important; }
+      .pillar-box,.summary-box { background:#f9fafb!important; border:1px solid #d1d5db!important; }
+      .pillar-hanja,.report-section h2,.report-section p,.report-section li,.keyword { color:#111!important; border-color:#d1d5db!important; }
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top, #172033 0%, var(--bg-dark) 60%);
-      color: var(--text-main);
-      min-height: 100vh;
-      line-height: 1.7;
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">청은기문명리연구소 · 동지(冬至) 특별 선물</div>
+      <h1>2027 정미년(丁未年)<br/>프리미엄 인생 전략 보고서</h1>
+      <p class="subtitle">생년월일시 입력 한 번으로 내 명식과 2027년 실전 전략을 즉시 확인하세요.</p>
+    </header>
+    <div class="card" id="formCard">
+      <form id="sajuForm">
+        <div class="grid-2">
+          <div class="field"><label>성명</label><input type="text" id="name" placeholder="예: 홍길동" required /></div>
+          <div class="field"><label>성별</label><div class="toggle-group"><button type="button" class="toggle-btn active" data-gender="남성">남성</button><button type="button" class="toggle-btn" data-gender="여성">여성</button></div></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>양력 출생 연도</label><input type="number" id="year" min="1900" max="2030" placeholder="예: 1980" required /></div>
+          <div class="field"><label>월</label><input type="number" id="month" min="1" max="12" placeholder="1~12" required /></div>
+          <div class="field"><label>일</label><input type="number" id="day" min="1" max="31" placeholder="1~31" required /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>태어난 시 (0~23시, 모르면 비워두세요)</label><input type="number" id="hour" min="0" max="23" placeholder="예: 6" /></div>
+          <div class="field"><label>분 (0~59분)</label><input type="number" id="minute" min="0" max="59" placeholder="예: 0" /></div>
+        </div>
+        <button type="submit" class="submit-btn">내 명식 확인 및 2027 전략 보고서 보기</button>
+      </form>
+    </div>
+    <div id="resultSection">
+      <div class="card"><div style="font-size:13px;color:var(--gold-soft);font-weight:600;" id="metaTitle"></div><div class="pillars-grid" id="pillarsGrid"></div></div>
+      <div class="card report-section" id="reportBody"></div>
+      <div class="action-bar"><button type="button" class="secondary-btn" onclick="window.print()">PDF 저장 / 인쇄</button><button type="button" class="secondary-btn" onclick="resetForm()">다른 사주 보기</button></div>
+    </div>
+    <footer>© 청은기문명리연구소 · 진단은 사주로, 처방은 기문둔갑으로</footer>
+  </div>
+  <script>
+    const CHEONGAN=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'],CHEONGAN_KR=['갑','을','병','정','무','기','경','신','임','계'],JIJI=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'],JIJI_KR=['자','축','인','묘','진','사','오','미','신','유','술','해'];
+    const STRATEGIES={
+      '甲':{name:'갑목(甲木)',kw:['재구조화','실리 확보','속도 조절'],score:'82점',one:'뿌리는 단단히 내리고 불필요한 가지를 쳐내어 알짜 수익에 집중하는 형국입니다.',money:'외형 확장보다 기존 현금 흐름의 누수를 막고 확정 수익 위주로 자금을 재배치하세요.',career:'새로운 판을 무리하게 벌이기보다 현재 핵심 프로젝트의 완성도를 높여 주도권을 확보하세요.',rel:'감정적 소모가 큰 인연은 거리를 두고 실무 신뢰가 검증된 소수와 협력하세요.',health:'과열된 긴장을 낮추고 수면 리듬과 간·눈의 피로를 관리하세요.',dir:'북쪽·동쪽',tip:'중요 결정 전 24시간 보류 규칙을 두고 반복 지출 2가지를 즉시 정리하세요.'},
+      '乙':{name:'을목(乙木)',kw:['유연한 돌파','브랜드화','타이밍'],score:'85점',one:'환경의 변화를 기회로 바꾸어 나만의 강점을 선명하게 드러내는 형국입니다.',money:'단기 시세 차익보다 본업과 연결된 수익 파이프라인을 다각화하세요.',career:'혼자 떠안기보다 역할을 나누고 결과물을 수치와 포트폴리오로 기록해 두세요.',rel:'말보다 행동 패턴을 먼저 읽고 경계선을 명확히 세우는 것이 유리합니다.',health:'호흡기와 소화기 컨디션 관리를 위해 따뜻한 수분 섭취와 산책을 권장합니다.',dir:'동쪽·남동쪽',tip:'주 1회 일정표를 비우는 정리 시간을 확보해 낮은 우선순위부터 덜어내세요.'},
+      '丙':{name:'병화(丙火)',kw:['선택과 집중','내실 다지기','리듬 관리'],score:'79점',one:'에너지가 강하게 뻗어나가는 시기이므로 방향을 좁힐수록 성과가 배가되는 형국입니다.',money:'큰 한 방보다 분산과 현금 비중 유지로 변동성에 대비하세요.',career:'말보다 결과물로 증명하고 중요한 계약 조건은 제3의 시각으로 재검토하세요.',rel:'솔직함이 지나쳐 오해를 부르지 않도록 한 템포 쉬고 전달하세요.',health:'심혈관과 수면의 질 관리가 핵심이며 밤늦은 과로를 줄이세요.',dir:'서쪽·북서쪽',tip:'일정 금액 이상의 지출이나 투자는 반드시 하루 뒤 실행하세요.'},
+      '丁':{name:'정화(丁火)',kw:['전문화','신뢰 축적','정교함'],score:'84점',one:'분산된 에너지를 하나의 목표에 모아 깊은 내공과 실력을 인정받는 형국입니다.',money:'지식·경험·자격 등 무형 자산이 실제 수익으로 전환되기 좋은 흐름입니다.',career:'정면 승부보다 나만의 틈새 영역을 선점해 대체 불가능한 위치를 구축하세요.',rel:'폭넓은 인맥보다 결이 맞는 핵심 인연 몇 명과의 깊이를 키우세요.',health:'눈 피로와 목·어깨 긴장이 누적되기 쉬우므로 스트레칭을 습관화하세요.',dir:'북쪽·서쪽',tip:'하루 중 집중력이 가장 높은 2시간을 핵심 목표에만 고정 배정하세요.'},
+      '戊':{name:'무토(戊土)',kw:['안정적 도약','문서·자산','결단'],score:'87점',one:'단단한 기반 위에 새로운 질서를 세우고 실질적 결실을 거두는 형국입니다.',money:'부동산·계약·장기 자산 등 실물과 문서 관련 흐름에서 유리한 기회가 열립니다.',career:'미뤄두었던 구조 개편이나 협상을 주도해 권한과 입지를 키우세요.',rel:'포용력을 유지하되 무리한 부탁이나 보증성 요구는 단호히 선을 그으세요.',health:'위장 기능과 체중 관리를 신경 쓰고 식사 시간을 일정하게 맞추세요.',dir:'남쪽·동남쪽',tip:'중요한 계약과 약속은 구두가 아닌 서면으로 정리해 리스크를 차단하세요.'},
+      '己':{name:'기토(己土)',kw:['수확','효율 극대화','정돈'],score:'86점',one:'오랜 시간 공들여 쌓아온 것들이 현실적인 성과로 돌아오는 형국입니다.',money:'소득은 안정화되는 흐름이나 자잘한 지출로 새는 돈을 묶어두세요.',career:'실무와 조율 능력이 돋보이는 해이므로 팀 내 핵심 연결고리 역할을 맡으세요.',rel:'배려가 당연시되지 않도록 나의 기준과 요구사항을 담백하게 표현하세요.',health:'소화기·피부 컨디션에 유의하고 주 3회 이상 가벼운 근력 운동을 더하세요.',dir:'남쪽·서남쪽',tip:'쓰지 않는 물건·구독 서비스·오래된 할 일 목록을 깔끔히 비워내세요.'},
+      '庚':{name:'경금(庚金)',kw:['단련','기준 확립','리스크 관리'],score:'78점',one:'뜨거운 환경 속에서 불순물을 걸러내고 더욱 단단한 실력으로 거듭나는 형국입니다.',money:'공격적인 베팅보다 방어와 원칙이 수익을 지킵니다. 손절 기준을 미리 정하세요.',career:'원칙과 기준을 분명히 세울수록 중심을 잡는 리더로 평가받습니다.',rel:'자존심 싸움을 피하고 논리와 팩트를 중심으로 소통하면 갈등이 줄어듭니다.',health:'호흡기·관절과 긴장성 두통에 주의하며 충분한 휴식으로 열을 식히세요.',dir:'북쪽·서북쪽',tip:'감정이 올라오는 순간에는 결론을 내리지 말고 자리를 잠시 벗어나세요.'},
+      '辛':{name:'신금(辛金)',kw:['가치 상승','선별','품격 유지'],score:'81점',one:'옥석 가리기가 분명해지는 시기이며 고유한 기준을 지킬 때 빛나는 형국입니다.',money:'외형보다 수익률과 안전성을 따져 소수 정예로 자산을 운용하세요.',career:'디테일과 완성도에서 차이가 납니다. 품질 관리와 전문성 강화에 집중하세요.',rel:'소모적인 모임을 줄이고 나를 존중하는 환경에 머무는 것이 유리합니다.',health:'수면 리듬과 호흡기 보습, 치아·피부 등 작은 신호를 미리 챙기세요.',dir:'북쪽·동북쪽',tip:'하루를 마칠 때 잘해낸 일 3가지를 기록하며 자기 기준을 지키세요.'},
+      '壬':{name:'임수(壬水)',kw:['확장','유통·흐름','균형'],score:'88점',one:'막혔던 물길이 트이며 새로운 기회와 사람들이 빠르게 모이는 형국입니다.',money:'유동성과 회전율이 강점인 해이나 예비 현금은 항상 남겨두세요.',career:'새 시장·협업·대외 활동에서 좋은 신호가 오니 속도와 마감을 함께 챙기세요.',rel:'넓어진 인맥 속에서 진짜 도움이 되는 핵심 파트너를 선별하세요.',health:'체온 유지와 신장·허리 피로 관리에 신경 쓰고 수분을 충분히 채우세요.',dir:'동쪽·서쪽',tip:'한 번에 많은 일을 벌이지 말고 파급력이 큰 1~2개 목표에 집중하세요.'},
+      '癸':{name:'계수(癸水)',kw:['지혜로운 전환','협업','내실'],score:'83점',one:'보이지 않는 곳에서 힘을 길러 결정적인 순간에 판도를 바꾸는 형국입니다.',money:'작은 수익을 꾸준히 쌓아 복리로 키우는 전략이 유리하며 무리한 레버리지는 피하세요.',career:'기획·분석·상담 분야에서 두각을 나타냅니다. 데이터를 근거로 제안하세요.',rel:'타인의 감정에 지나치게 휩쓸리지 않도록 심리적 거리를 유지하세요.',health:'손발 냉증, 피로 누적, 수면 부족을 관리하고 밤 시간 디지털 기기를 줄이세요.',dir:'서쪽·북쪽',tip:'매일 아침 10분 동안 오늘 반드시 끝낼 핵심 1가지를 메모하며 시작하세요.'}
+    };
+    let gender='남성';
+    document.querySelectorAll('[data-gender]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-gender]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');gender=btn.dataset.gender;}));
+    function getSaju(y,m,d,h){
+      const yIdx=(y-4)%10,yZhi=(y-4)%12,mOff=(m>=2)?m-2:m+10,mZhi=(2+mOff)%12,mStem=((yIdx%5)*2+2+mOff)%10;
+      const diff=Math.floor((Date.UTC(y,m-1,d)-Date.UTC(1900,0,1))/86400000);
+      const dStem=((diff%10)+10)%10,dZhi=(((diff+10)%12)+12)%12;
+      let hr='미상',hrKr='시간 미입력';
+      if(h!==null&&!isNaN(h)){const hz=Math.floor(((h+1)%24)/2),hs=((dStem%5)*2+hz)%10;hr=CHEONGAN[hs]+JIJI[hz];hrKr=CHEONGAN_KR[hs]+JIJI_KR[hz];}
+      return{year:CHEONGAN[yIdx]+JIJI[yZhi],yearKr:CHEONGAN_KR[yIdx]+JIJI_KR[yZhi],month:CHEONGAN[mStem]+JIJI[mZhi],monthKr:CHEONGAN_KR[mStem]+JIJI_KR[mZhi],day:CHEONGAN[dStem]+JIJI[dZhi],dayKr:CHEONGAN_KR[dStem]+JIJI_KR[dZhi],hour:hr,hourKr:hrKr,dayStemChar:CHEONGAN[dStem]};
     }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 40px 20px 80px;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border: 1px solid var(--gold-dim);
-      border-radius: 999px;
-      color: var(--gold-soft);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      margin-bottom: 14px;
-      background: rgba(212, 175, 55, 0.06);
-    }
-
-    h1 {
-      font-family: 'Noto Serif KR', serif;
-      font-size: clamp(24px, 5vw, 34px);
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-
-    .subtitle { color: var(--text-muted); font-size: 14px; }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-      margin-bottom: 24px;
-    }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; }
-
-    @media (max-width: 600px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .card { padding: 22px 18px; }
-    }
-
-    .field { margin-bottom: 18px; }
-    label {
-      display: block;
-      font-size: 13px;
-      color: var(--gold-soft);
-      margin-bottom: 7px;
-      font-weight: 500;
-    }
-
-    input[type="text"], input[type="number"] {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color:
+    function resetForm(){document.getElementById('resultSection').style.display='none';document.getElementById('formCard').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+    document.getElementById('sajuForm').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const name=document.getElementById('name').value.trim(),y=+document.getElementById('year').value,m=+document.getElementById('month').value,d=+document.getElementById('day').value,hv=document.getElementById('hour').value,h=hv===''?null:+hv;
+      const s=getSaju(y,m,d,h),info=STRATEGIES[s.dayStemChar]||STRATEGIES['甲'];
+      document.getElementById('metaTitle').textContent=`${name}님 (${gender}) · 양력 ${y}년 ${m}월 ${d}일 · 일간 ${info.name}`;
+      document.getElementById('pillarsGrid').innerHTML=`<div class="pillar-box"><div class="pillar-label">시주(時)</div><div class="pillar-hanja">${s.hour}</div><div class="pillar-kr">${s.hourKr}</div></div><div class="pillar-box"><div class="pillar-label">일주(日)</div><div class="pillar-hanja">${s.day}</div><div class="pillar-kr">${s.dayKr}</div></div><div class="pillar-box"><div class="pillar-label">월주(月)</div><div class="pillar-hanja">${s.month}</div><div class="pillar-kr">${s.monthKr}</div></div><div class="pillar-box"><div class="pillar-label">년주(年)</div><div class="pillar-hanja">${s.year}</div><div class="pillar-kr">${s.yearKr}</div></div>`;
+      document.getElementById('reportBody').innerHTML=`<h2>1. 2027 정미년(丁未年) 핵심 총평</h2><div class="summary-box"><div class="keyword-row">${info.kw.map(k=>`<span class="keyword">#${k}</span>`).join('')}<span class="keyword">종합 전략 지수 ${info.score}</span></div><p style="margin:0;font-weight:600;color:#fff;">“${info.one}”</p></div><h2>2. 영역별 정밀 전략 분석</h2><ul><li><strong>재물·자금:</strong> ${info.money}</li><li><strong>직업·사업:</strong> ${info.career}</li><li><strong>인간관계:</strong> ${info.rel}</li><li><strong>건강·컨디션:</strong> ${info.health}</li></ul><h2>3. 청은 기문둔갑 실전 전략</h2><ul><li><strong>유리한 활용 방위:</strong> ${info.dir}</li><li><strong>돈 안 드는 개운 행동 강령:</strong> ${info.tip}</li></ul><h2>4. 상·하반기 흐름 요약</h2><p><strong>상반기(1~6월):</strong> 새로운 목표와 환경 변화를 점검하며 불필요한 지출과 일정을 정리하는 기반 구축기입니다.</p><p><strong>하반기(7~12월):</strong> 상반기에 세운 기준과 구조를 바탕으로 실질적인 성과와 결실을 수확하는 집중 실행기입니다.</p>`;
+      document.getElementById('formCard').style.display='none';document.getElementById('resultSection').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
